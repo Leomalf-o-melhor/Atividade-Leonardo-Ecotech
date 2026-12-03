@@ -3,32 +3,140 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Estrutura html teste</title>
-    <link rel="stylesheet" href="Style.CSS">
+    <title>Acesso ao Sistema</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0eaec 0%, #cfdef3 100%);
+            color: #334155;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.92);
+            padding: 36px;
+            border-radius: 14px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            width: 100%;
+            max-width: 340px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 24px;
+            text-align: center;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .campo {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 6px;
+            color: #475569;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #6488ea;
+            box-shadow: 0 0 0 3px rgba(100, 136, 234, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            background-color: #5b7cfa;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        button:hover {
+            background-color: #4868e8;
+        }
+
+        #Mensagem-erro {
+            color: #e11d48;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 14px;
+            margin-bottom: 0;
+            min-height: 18px;
+        }
+    </style>
 </head>
 <body>
-    <form id="Forma">
-        <input type="text" id="Usuario" placeholder="Usuário" required>
-        <input type="password" id="Senha" placeholder="Senha" required>
-        <button type="submit"> Enviar </button>
-    </form>
-    <p id="Mensagem-erro" style="color: red;"></p>
-    <br>
-    <label for="pergunta1">Olá, quem é você?</label>
-    <input type="text" id="pergunta1" name="Pergunta 1" placeholder="Escreve aqui!">
+
+    <div class="login-card">
+        <h2>Bem-vindo</h2>
+        
+        <form id="Forma">
+            <div class="campo">
+                <label for="Usuario">Usuário</label>
+                <input type="text" id="Usuario" placeholder="Digite seu usuário" required>
+            </div>
+
+            <div class="campo">
+                <label for="Senha">Senha</label>
+                <input type="password" id="Senha" placeholder="Digite sua senha" required>
+            </div>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <p id="Mensagem-erro"></p>
+    </div>
+
     <script>
         const form = document.getElementById("Forma");
+
         form.addEventListener("submit", function(evento) {
             evento.preventDefault();
-            const Usuario = document.getElementById("Usuario").value;
-            const Senha = document.getElementById("Senha").value;
-            if (Usuario === "Admin" && Senha === "1234") {
+
+            const usuario = document.getElementById("Usuario").value.trim();
+            const senha = document.getElementById("Senha").value;
+            const mensagemErro = document.getElementById("Mensagem-erro");
+
+            if (senha !== "1234") {
+                mensagemErro.innerText = "Acesso negado: senha incorreta.";
+                document.getElementById("Senha").value = "";
+                document.getElementById("Senha").focus();
+                return;
+            } else if (usuario !== "Leonardo") {
+                mensagemErro.innerText = "Usuário não encontrado.";
+                return;
+            } else {
+                mensagemErro.innerText = "";
                 localStorage.setItem("Logado", "True");
                 window.location.href = "dashboard.html";
-            } else {
-                document.getElementById("Mensagem-erro").innerText = "Usuário com senha ou nome incorreto";
             }
         });
     </script>
+
 </body>
 </html>
