@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,27 +8,27 @@
 </head>
 <body>
     <form id="Forma">
-        <input type="text" id="Usuario" required>
-        <input type="password" id="senha" required>
+        <input type="text" id="Usuario" placeholder="Usuário" required>
+        <input type="password" id="Senha" placeholder="Senha" required>
         <button type="submit"> Enviar </button>
     </form>
-
+    <p id="Mensagem-erro" style="color: red;"></p>
+    <br>
+    <label for="pergunta1">Olá, quem é você?</label>
+    <input type="text" id="pergunta1" name="Pergunta 1" placeholder="Escreve aqui!">
     <script>
-        const form= Document.getElementById("Forma")
-
-        form.addEventListener("submit", Function(evento){evento.preventDefault()})
-
-        const Usuario=Document.getElementById("Usuario").value
-
-        const Senha=Document.getElementById("Senha").value
-        
-        if(Usuario==="Admin"&&Senha==="1234"){
-            localStorage.setItem("Logado", "True")
-            Window.location.href="dashboard.html"
-        } else{
-            Document.getElementById("Mensagem-erro").innerText="Usuario com senha ou nome incorreto";
-        }
+        const form = document.getElementById("Forma");
+        form.addEventListener("submit", function(evento) {
+            evento.preventDefault();
+            const Usuario = document.getElementById("Usuario").value;
+            const Senha = document.getElementById("Senha").value;
+            if (Usuario === "Admin" && Senha === "1234") {
+                localStorage.setItem("Logado", "True");
+                window.location.href = "dashboard.html";
+            } else {
+                document.getElementById("Mensagem-erro").innerText = "Usuário com senha ou nome incorreto";
+            }
+        });
     </script>
-    <input type="Olá quem e vc?" name="Pergunta 1" placeholder="Escreve aqui!">
 </body>
 </html>
